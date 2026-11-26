@@ -1,0 +1,70 @@
+# Employee User Account Management
+
+## Objective
+Create eight employee accounts and assign each employee
+to their respective department.
+
+## Employee Structure
+
+| Username | Department | Supplementary Group |
+|----------|------------|---------------------|
+| daniel | IT | IT_Team |
+| alice | IT | IT_Team |
+| mary | Human Resources | HR_Team |
+| lisa | Human Resources | HR_Team |
+| john | Sales | Sales_Team |
+| faith | Sales | Sales_Team |
+| david | Management | Management |
+| sarah | Management | Management |
+
+## User Creation
+
+Create a user account:
+
+```bash
+sudo useradd -m -s /bin/bash daniel
+```
+
+Assign an existing user to a department:
+
+```bash
+sudo usermod -aG IT_Team daniel
+```
+
+Create a user and assign a department simultaneously:
+
+```bash
+sudo useradd -m -s /bin/bash -G IT_Team alice
+```
+
+Set a user password:
+
+```bash
+sudo passwd daniel
+```
+
+## Verification
+
+```bash
+getent group IT_Team HR_Team Sales_Team Management
+```
+
+## Results
+
+```text
+IT_Team:x:1001:daniel,alice
+HR_Team:x:1002:mary,lisa
+Sales_Team:x:1003:john,faith
+Management:x:1004:david,sarah
+```
+
+All eight employee accounts were successfully created
+and assigned to their respective departments.
+
+## Skills Demonstrated
+- Linux user administration
+- Primary and supplementary groups
+- User account modification
+- Password configuration
+- Group membership verification
+
