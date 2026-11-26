@@ -1,0 +1,25 @@
+# Sensitive files
+.env
+.env.*
+*.pem
+*.key
+id_ed25519
+id_rsa
+secrets/
+credentials/
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# Backup files
+*.bak
+*~
+
+# SSH directory
+.ssh/
